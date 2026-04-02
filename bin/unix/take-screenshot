@@ -21,9 +21,9 @@ screenshot_selection() {
 
 # MAIN
 if [ "$1" = "--full" ]; then
-  screenshot_fullscreen $2
+  screenshot_fullscreen "$2"
 elif [ "$1" = "--select" ]; then
-  screenshot_selection $2
+  screenshot_selection "$2"
 else
   printf "Invalid params!\n" >&2
   exit 1
