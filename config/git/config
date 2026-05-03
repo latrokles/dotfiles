@@ -1,3 +1,32 @@
+[alias]
+	# most of these come from 
+	# - https://piechowski.io/post/git-commands-before-reading-code/
+	# - https://news.ycombinator.com/item?id=47698366
+	st = status
+	ci = commit
+	co = checkout
+	br = branch -vv
+	pr = pull --rebase
+	df = diff
+	dfs = diff --stat
+	dfc = diff --cached
+	dfh = diff --histogram
+	dfn = diff --name-status
+	dno = diff --name-only
+	rs = restore
+	rsc = restore --staged
+	lg = log --graph --decorate --oneline --abbrev-commit
+	cm = commit -m
+	ca = commit --amend
+	who = shortlog -sn --no-merges HEAD
+	dmg = log --oneline -i -E --grep='(incident|outage|downtime|rollback|revert|mitigate|mitigation|hotfix|broke|prod)' --since='1 year ago'
+        bugs = log --oneline -i -E --grep='(bug|bugfix|fix|fixed|fixes|defect|regression|hotfix|broke)' --since='1 year ago'
+        bugfiles = !git log --name-only --format='' -i -E --grep='(bug|bugfix|fix|fixed|fixes|defect|regression|hotfix|broke)' --since='1 year ago' | sort | uniq -c | sort -nr
+        monthly = !git log --since='1 year ago' --format='%ad' --date=format:'%Y-%m' | sort | uniq -c
+        churn = !git log --format='' --name-only --diff-filter=AM --since='1 year ago' | sort | uniq -c | sort -nr | head -20
+	
+[init]
+	defaultBranch = main
 [user]
 	name = latrokles
 	email = latrokles@localhost

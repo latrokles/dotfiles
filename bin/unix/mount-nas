@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# INCOMPLETE
+
+
+mount_nas() {
+  SERVER=$1
+  MOUNTPOINT=$2
+
+  sshfs -p 2022 -o idmap "$USER"@"$SERVER": "$MOUNTPOINT"
+}
+
+mount_nas "$1" "$2"

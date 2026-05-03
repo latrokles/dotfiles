@@ -1,2 +1,2 @@
 $HOME/bin/unix/rotate-wallpaper --cron &
-$HOME/bin/unix/refresh-statsbar | lemonbar -b -f '*-fixed-*-*-*-15-*' &
+$HOME/bin/unix/refresh-statsbar | lemonbar -b -f '-*-unifont-*-*-*-*-17-*-*-*-*-*-*-*' &

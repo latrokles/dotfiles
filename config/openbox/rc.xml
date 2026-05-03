@@ -257,6 +257,16 @@
     </action>
   </keybind>
 
+  <keybind key="W-b">
+    <action name="Execute">
+      <startupnotify>
+        <enabled>true</enabled>
+        <name>qutebrowser</name>
+      </startupnotify>
+      <command>qutebrowser</command>
+    </action>
+  </keybind>
+
   <keybind key="W-f">
     <action name="Execute">
       <startupnotify>
@@ -264,6 +274,16 @@
         <name>firefox</name>
       </startupnotify>
       <command>firefox</command>
+    </action>
+  </keybind>
+
+  <keybind key="W-t">
+    <action name="Execute">
+      <startupnotify>
+        <enabled>true</enabled>
+        <name>acme</name>
+      </startupnotify>
+      <command>9 acme -f /usr/local/plan9/font/fixed/unicode.9x18.font</command>
     </action>
   </keybind>
 

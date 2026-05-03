@@ -1,0 +1,36 @@
+#!/bin/sh
+
+#
+# consider extending to manage monitors period
+# change resolution xrandr --newmode "$resolution"
+# swap monitors
+# adjust positions
+
+toggle_hdmi() {
+  if [ "$1" = "on" ]; then
+    xrandr --output HDMI-2 --primary --mode "2560x1080" \
+           --output eDP-1 --auto --right-of HDMI-2 --pos 2560x0
+  elif [ "$1" = "off" ]; then
+    xrandr --output eDP-1 --auto --primary \
+           --output HDMI-2 --off
+  else
+    printf "Nothing to do with %s!\n" "$1"
+  fi
+}
+
+reset-desktop() {
+  # reset desktop wallpaper
+  # kill and relaunch status bar
+  rotate-wallpaper --once
+  killall refresh-statbar
+  killall lemonbar
+  refresh-statsbar | lemonbar -b -f '-*-unifont-*-*-*-*-17-*-*-*-*-*-*-*' &
+}
+
+# MAIN
+if [ "$1" = "--hdmi" ]; then
+  toggle_hdmi "$2"
+  reset-desktop
+fi
+  
+  

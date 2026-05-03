@@ -1,0 +1,20 @@
+#!/bin/sh
+
+list_todos() {
+  grep -RSn -e "TODO:" -e "FIXME:" ./* | grep -v '^./build'
+}
+
+
+print_help() {
+  printf "error: missing command!" >&2
+  printf "todos\t\tprint TODO and FIXME entries in codebase"
+  exit 0 
+}
+
+# MAIN
+if [ "$1" = "todos" ]; then
+  list_todos
+else
+  print_help
+fi
+

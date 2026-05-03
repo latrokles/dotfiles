@@ -1,13 +1,13 @@
 #!/bin/sh
 
-# TODO:
-# - implement stop functionality (--stop)
-# - get display using xdotool
-# - window selection using xwininfo
+# TODO: implement stop functionality (--stop)
+# TODO: get display using xdotool
+# TODO:  window selection using xwininfo
 #   - call xwininfo
 #   - select window
 #   - parse position and dimensions
 #   - pass as params into ffmpeg
+
 # reference:
 # https://trac.ffmpeg.org/wiki/Capture/Desktop#Linux
 

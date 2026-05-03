@@ -1,0 +1,32 @@
+#!/bin/sh
+
+# script to manage external displays...
+
+switch-home-office-display() {
+  is_disconnected=$(xrandr | grep "HDMI-2" | grep disconnected)
+  if [ "$is_disconnected" ]; then
+    printf "Home Office Display (HDMI-2) is disconnected..."
+    xrandr --output eDP-1 --auto --primary \
+           --output HDMI-2 --off
+    printf "switched OFF!\n"
+  else
+    printf "Home Office Display (HDMI-2) is connected..."
+    xrandr --output HDMI-2 --primary --mode "2560x1080" \
+           --output eDP-1  --auto --right-of HDMI-2 --pos 2560x0
+    printf "switched ON!\n"
+  fi
+}
+
+reset-desktop() {
+  rotate-wallpaper --once
+  killall lemonbar
+  killall refresh-statbar
+  refresh-statsbar | lemonbar -b -f '-*-unifont-*-*-*-*-17-*-*-*-*-*-*-*' &
+}
+
+
+# MAIN
+if [ "$1" = "--home-office" ]; then
+  switch-home-office-display
+  reset-desktop
+fi

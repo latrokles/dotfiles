@@ -15,6 +15,26 @@
     </action>
   </item>
 
+  <item label="acme">
+    <action name="Execute">
+      <command>9 acme -f /usr/local/plan9/font/fixed/unicode.9x18.font</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+        <wmclass>Acme</wmclass>
+      </startupnotify>
+    </action>
+  </item>
+
+  <item label="qutebrowser">
+    <action name="Execute">
+      <command>qutebrowser</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+        <wmclass>qutebrowser</wmclass>
+      </startupnotify>
+    </action>
+  </item>
+
   <item label="firefox">
     <action name="Execute">
       <command>firefox</command>
@@ -39,6 +59,27 @@
   </item>
 
   <separator label="System" />
+
+  <separator label="Displays" />
+  <item label="Switch Home Office Display">
+    <action name="Execute">
+      <command>manage-displays --home-office</command>
+    </action>
+  </item>
+
+  <item label="Switch Wallpaper">
+    <action name="Execute">
+      <command>rotate-wallpaper --once</command>
+    </action>
+  </item>
+
+  <item label="Lock">
+    <action name="Execute">
+      <command>lock-screen</command>
+    </action>
+  </item>
+
+  <separator label="Other" />
   <item label="Manage Cups Printers">
     <action name="Execute">
       <command>xdg-open http://localhost:631/</command>
@@ -48,21 +89,11 @@
       </startupnotify>
     </action>
   </item>
-  <item label="Rotate Wallpaper">
-    <action name="Execute">
-      <command>rotate-wallpaper --once</command>
-    </action>
-  </item>
   <item label="Reconfigure Openbox">
     <action name="Reconfigure" />
   </item>
 
   <separator />
-  <item label="Lock">
-    <action name="Execute">
-      <command>lock-screen</command>
-    </action>
-  </item>
   <item label="Suspend">
     <action name="Execute">
       <command>lock-suspend</command>

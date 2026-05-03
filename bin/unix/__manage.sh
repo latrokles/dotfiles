@@ -1,6 +1,6 @@
 #!/bin/sh
 
-DOTFILES_DIR="${HOME}/src/dotfiles"
+DOTFILES_DIR="${HOME}/dotfiles
 
 check_or_create_dir() {
   directory=$1
@@ -10,6 +10,19 @@ check_or_create_dir() {
   else
     echo "creating ${directory}..."
     mkdir -p "${directory}"
+  fi
+}
+
+symlink_if_not_exists() {
+  LINK="$1"
+  DST="$2"
+
+  if [ -L "${LINK}" ]; then
+    printf "%s already exists, skipping...\n" "${LINK}"
+  else
+    printf "%s does not exist, linking to ${DST}..." "${LINK}"
+    ln -s "${DST}" "${LINK}" 
+    printf "done!\n"
   fi
 }
 
@@ -24,7 +37,13 @@ setup_bin() {
     echo "~/bin/unix already setup, skip..."
   else
     ln -s "${DOTFILES_DIR}/bin/unix" "${HOME}/bin/unix"
+    echo "linked ~/bin/unix"
   fi
+}
+
+setup_shell() {
+ symlink_if_not_exists("${HOME}/.shrc", "${DOTFILES_DIR}/config/shell/shrc")
+ symlink_if_not_exists("${HOME}/.profile", "${DOTFILES_DIR}/config/shell/profile")
 }
 
 setup_config() {
@@ -76,9 +95,13 @@ setup_emacs() {
 install() {
   ensure_dirs
   setup_bin
-  setup_config
+  setup_shell
+  setup_git
   setup_xorg
+  setup_openbox
   setup_emacs
+  setup_zellij
+  setup_mpv
 }
 
 

@@ -1,3 +1,37 @@
-! font and size
-xterm*font: *-fixed-*-*-*-15-*
+! reference:
+! https://friendo.monster/posts/xterm-is-good.html
 
+! emulateVT340 for sixel support
+xterm*decTerminalID: 340
+
+! font and size
+xterm*font: -*-unifont-*-*-*-*-17-*-*-*-*-*-*-*
+Xcursor.size: 42
+Xcursor.theme: xcursor-plan9
+
+! xterm
+xterm*fastScroll: true
+xterm*utf8: true
+xterm*cursorBlink: false
+xterm*scrollKey: true
+xterm*saveLines: 10000
+xterm*termName: xterm-256color
+xterm*charClass: 33:48,35:48,37:48,43:48,45-47:48,64:48,95:48,126:48
+
+! color
+xterm*background: #ffffff
+
+! allow scrolling pagers and other programs (vim?)
+xterm*alternateScroll: true
+
+! do not scroll if scrolled up and there is new output
+xterm*scrollTtyOutput: false
+
+! some keybindings
+xterm*VT100.Translatiopns: #override \
+                           Shift Ctrl <Key> C: copy-selection(CLIPBOARD) \n\
+                           Shift Ctrl <Key> V: insert-selection(CLIPBOARD) \n\
+                           Shift Ctrl <Key> R: set-reverse-video(TOGGLE) \n\
+                           Ctrl <Key> plus: larger-vt-font() \n\
+                           Ctrl <Key> minus: smaller-vt-font() \n\
+                           Ctrl <Key> 0: set-vt-font(d)

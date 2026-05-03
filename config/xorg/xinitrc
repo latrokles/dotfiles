@@ -48,5 +48,17 @@ if [ -d "$xinitdir"/xinitrc.d ] ; then
 	unset f
 fi
 
+# load installed fonts
+fonts="gnu-unifont terminus-font spleen-font uw-ttyp0"
+for f in $fonts; do
+  font_path="/usr/local/share/fonts/$f"
+  printf "fontpath=%s\n" "$font_path"
+
+  if [ -d "$font_path" ]; then
+    printf "setting font_path=%s\n" "$font_path"
+    xset +fp "$font_path"
+  fi
+done
+
 "$xterm" -geometry 80x20-0+0 &
 exec openbox-session
