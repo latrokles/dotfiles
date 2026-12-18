@@ -24,6 +24,7 @@ alias ll='ls -laFo'
 alias l='ls -l'
 alias g='egrep -i'
 alias suspend='sudo acpiconf -s 3'
+alias go='go126'
 
 # # be paranoid
 # alias cp='cp -ip'
@@ -66,4 +67,5 @@ PS1="\u@\h:\w \\$ "
 # search path for cd(1)
 CDPATH=:$HOME
 
+GOPATH=$HOME/go
 XDG_CONFIG_HOME="${HOME}/.config";  export XDG_CONFIG_HOME

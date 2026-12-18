@@ -8,11 +8,11 @@
 
 toggle_hdmi() {
   if [ "$1" = "on" ]; then
-    xrandr --output HDMI-2 --primary --mode "2560x1080" \
-           --output eDP-1 --auto --right-of HDMI-2 --pos 2560x0
+    xrandr --output DP-2-3 --primary --mode "2560x1080" \
+           --output eDP-1 --auto --right-of DP-2-3 --pos 2560x0
   elif [ "$1" = "off" ]; then
     xrandr --output eDP-1 --auto --primary \
-           --output HDMI-2 --off
+           --output DP-2-3 --off
   else
     printf "Nothing to do with %s!\n" "$1"
   fi

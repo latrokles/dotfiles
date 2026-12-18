@@ -12,6 +12,9 @@
 (if (not (eq window-system 'w32))
   (add-to-list 'exec-path (getenv "PATH")))
 
+;; add custom lisp code to load path
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+
 ;; do not modify init file
 (setq custom-file (expand-file-name "custom.el" user-emacs-directory))
 (load custom-file 'noerror)
@@ -36,6 +39,11 @@
 (setq interporgram-paste-function        ; enable pasting
       (lambda ()
 	(shell-command-to-string "pbpaste")))
+
+;; highlight the 80th char column in programming buffers
+(setq-default tab-width 4)
+(setq-default fill-column 80)
+(add-hook 'prog-mode-hook #'display-fill-column-indicator-mode)
 
 (add-hook 'before-save-hook 'delete-trailing-whitespace)  ; delete trailing blank space on save
 (add-hook 'text-mode-hook 'visual-line-mode)              ; wrap text
@@ -125,6 +133,13 @@
   :ensure t
   :defer t)
 
+(use-package go-mode
+  :ensure t
+  :mode "\\.go\\'"
+  :hook (go-mode . eglot-ensure)
+  :config
+  (setq-default tab-width 4)
+  (add-hook 'before-save-hook #'eglot-format-buffer nil t))
 
 (use-package rustic
   :ensure t
@@ -231,3 +246,11 @@
   :config
   (global-evil-leader-mode)
   (latrokles/configure-leader-keys))
+
+(use-package mpv
+  :ensure t
+  :config
+  (setq mpv-ipc-message-hook nil))
+
+(require 'my-utils)
+(require 'screenshot)

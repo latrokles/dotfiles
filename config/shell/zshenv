@@ -1,0 +1,10 @@
+# loaded for all shells
+
+export DOTFILES=${HOME}/src/dotfiles
+export GOPATH=${HOME}/go
+export GOPROXY=https://proxy.golang.org,direct
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH="$HOME/bin:$HOME/bin/unix:$GOPATH/bin:$PATH"
+
+source ${DOTFILES}/config/shell/aliases

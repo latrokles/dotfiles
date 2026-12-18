@@ -3,6 +3,7 @@
 
 ! emulateVT340 for sixel support
 xterm*decTerminalID: 340
+Xterm.vt100.faceSize: 11
 
 ! font and size
 xterm*font: -*-unifont-*-*-*-*-17-*-*-*-*-*-*-*

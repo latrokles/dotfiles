@@ -1,0 +1,22 @@
+# aliases
+
+## common shared aliases
+
+
+
+## load aliases for relevant platform
+case "$(uname -s)" in
+    FreeBSD)
+        # freebsd bsd...
+        echo "loading bsd..."
+        source ${DOTFILES}/config/shell/aliases-bsd
+        ;;
+    Darwin)
+        # macOS
+        echo "loading macOS..."
+        source ${DOTFILES}/config/shell/aliases-darwin
+        ;;
+    *)
+        # do nothing
+        ;;
+esac
