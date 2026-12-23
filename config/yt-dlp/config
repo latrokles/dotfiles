@@ -1,0 +1,11 @@
+
+# use node as the js runtime
+--js-runtimes node
+
+
+# Download the best video with the best extension
+# (For video, mp4 > mov > webm > flv. For audio, m4a > aac > mp3 ...)
+-S "ext"
+
+# save all videos to
+-o ~/videos/youtube/%(title)s.%(ext)s
