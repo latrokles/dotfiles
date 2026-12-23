@@ -1,3 +1,4 @@
+;;;  -*- lexical-binding: t -*-
 ;; init.el
 ;; latrokles
 
@@ -252,5 +253,5 @@
   :config
   (setq mpv-ipc-message-hook nil))
 
-(require 'my-utils)
-(require 'screenshot)
+;(require 'my-utils)
+;(require 'screenshot)
