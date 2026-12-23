@@ -1,0 +1,12 @@
+# TODO
+
+- modularize configuration
+- have common components and OS specific components
+  - macos
+  - openbsd
+  - netbsd (cyberdeck?)
+  - linux (???)
+
+- wrap some os or tool specific implementations with generic components
+  - for example the rotate wallpaper script can wrap `feh` in unix-en, but
+    use os specific commands on macos.
