@@ -191,16 +191,6 @@
   <chainQuitKey>C-g</chainQuitKey>
 
   <!-- Keybindings for laptop specific keys -->
-  <keybind key="XF86AudioRaiseVolume">
-    <action name="Execute">
-      <command>mixer -d pcm0 vol=+5%</command>
-    </action>
-  </keybind>
-  <keybind key="XF86AudioLowerVolume">
-    <action name="Execute">
-      <command>mixer -d pcm0 vol=-5%</command>
-    </action>
-  </keybind>
 
   <!-- Keybindings for commands -->
   <keybind key="W-w">

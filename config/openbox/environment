@@ -1,0 +1,7 @@
+# loaded for all shells
+
+export GOPATH=${HOME}/go
+export GOPROXY=https://proxy.golang.org,direct
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin:/usr/X11R6/bin
+export PATH="$HOME/bin:$HOME/bin/unix:$GOPATH/bin:$PATH"
